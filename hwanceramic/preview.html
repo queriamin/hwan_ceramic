@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>최환 | 도예작가</title>
+    <meta name="description" content="마음을 담는 항아리를 빚습니다. 도예작가 최환의 작품 세계를 만나보세요.">
+    
+    <!-- 폰트 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+/* 
+   hwanceramic.com 스타일시트
+   한국적인 미니멀리즘 - 따뜻한 미색과 먹색의 조화
+*/
+
+/* ===== CSS 변수 (컬러 팔레트) ===== */
+:root {
+    --color-dark: #1a1a1a;
+    --color-ink: #2C2C2C;
+    --color-cream: #F5F1EB;
+    --color-warm: #E8E0D5;
+    --color-accent: #8B7355;
+    --color-light-accent: #A89080;
+    
+    --font-main: 'Noto Serif KR', Georgia, serif;
+    
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --spacing-xl: 8rem;
+}
+
+/* ===== 리셋 & 기본 설정 ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    line-height: 1.8;
+    letter-spacing: 0.02em;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ===== 네비게이션 ===== */
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: var(--spacing-md) var(--spacing-lg);
+    transition: background-color 0.3s ease;
+}
+
+.nav-menu {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-lg);
+    list-style: none;
+}
+
+.nav-menu a {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--color-cream);
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease;
+}
+
+.nav-menu a:hover {
+    border-bottom-color: var(--color-cream);
+}
+
+/* 스크롤 시 네비게이션 배경 */
+.nav.scrolled {
+    background-color: rgba(26, 26, 26, 0.95);
+}
+
+/* ===== 히어로 섹션 ===== */
+.hero {
+    height: 100vh;
+    background-color: var(--color-dark);
+    background-image: url('https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: var(--spacing-xl);
+    position: relative;
+}
+
+/* 히어로 이미지 위에 어두운 오버레이 */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.4) 0%,
+        rgba(0, 0, 0, 0.6) 100%
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: right;
+    color: var(--color-cream);
+}
+
+.hero-tagline {
+    font-size: 1.5rem;
+    font-weight: 300;
+    margin-bottom: var(--spacing-sm);
+    letter-spacing: 0.1em;
+    opacity: 0;
+    animation: fadeInUp 1s ease forwards;
+    animation-delay: 0.3s;
+}
+
+.hero-name {
+    font-size: 3.5rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    opacity: 0;
+    animation: fadeInUp 1s ease forwards;
+    animation-delay: 0.6s;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== 공통 섹션 스타일 ===== */
+.section {
+    padding: var(--spacing-xl) var(--spacing-lg);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 1.2rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 1px solid var(--color-accent);
+    display: inline-block;
+}
+
+/* ===== 소개 섹션 ===== */
+.about {
+    background-color: var(--color-cream);
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: var(--spacing-lg);
+    align-items: start;
+}
+
+.about-image img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    filter: grayscale(20%);
+}
+
+.about-text p {
+    margin-bottom: var(--spacing-md);
+    font-weight: 300;
+    font-size: 1.05rem;
+}
+
+/* ===== 작품 섹션 ===== */
+.works {
+    background-color: var(--color-warm);
+    padding: var(--spacing-xl) 0;
+    overflow: hidden;
+}
+
+.works .container {
+    padding: 0 var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+/* 흐르는 그리드 컨테이너 */
+.works-flow {
+    display: flex;
+    gap: var(--spacing-md);
+    animation: flowScroll 40s linear infinite;
+    width: max-content;
+}
+
+.works-flow:hover {
+    animation-play-state: paused;
+}
+
+@keyframes flowScroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* 개별 작품 아이템 */
+.work-item {
+    flex-shrink: 0;
+    width: 300px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.work-item:hover {
+    transform: scale(1.02);
+}
+
+.work-item img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    filter: grayscale(10%);
+    transition: filter 0.3s ease;
+}
+
+.work-item:hover img {
+    filter: grayscale(0%);
+}
+
+/* ===== 전시 섹션 ===== */
+.exhibition {
+    background-color: var(--color-cream);
+}
+
+.exhibition-category {
+    margin-bottom: var(--spacing-lg);
+}
+
+.exhibition-category h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-accent);
+    margin-bottom: var(--spacing-md);
+    letter-spacing: 0.1em;
+}
+
+.exhibition-list {
+    list-style: none;
+}
+
+.exhibition-list li {
+    display: grid;
+    grid-template-columns: 80px 1fr 1fr;
+    gap: var(--spacing-md);
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid var(--color-warm);
+    font-size: 0.95rem;
+}
+
+.exhibition-list .year {
+    color: var(--color-light-accent);
+    font-weight: 400;
+}
+
+.exhibition-list .title {
+    font-weight: 400;
+}
+
+.exhibition-list .venue {
+    color: var(--color-light-accent);
+    text-align: right;
+}
+
+/* ===== 연락 섹션 ===== */
+.contact {
+    background-color: var(--color-dark);
+    color: var(--color-cream);
+}
+
+.contact .section-title {
+    color: var(--color-cream);
+    border-bottom-color: var(--color-light-accent);
+}
+
+.contact-content {
+    max-width: 600px;
+}
+
+.contact-intro {
+    font-size: 1.1rem;
+    font-weight: 300;
+    margin-bottom: var(--spacing-lg);
+}
+
+.contact-info p {
+    margin-bottom: var(--spacing-md);
+}
+
+.contact-info strong {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--color-light-accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.3rem;
+}
+
+.contact-info a {
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease;
+}
+
+.contact-info a:hover {
+    border-bottom-color: var(--color-cream);
+}
+
+/* ===== 푸터 ===== */
+.footer {
+    background-color: var(--color-dark);
+    color: var(--color-light-accent);
+    text-align: center;
+    padding: var(--spacing-md);
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+}
+
+/* ===== 반응형 (모바일) ===== */
+@media (max-width: 768px) {
+    :root {
+        --spacing-lg: 2rem;
+        --spacing-xl: 4rem;
+    }
+    
+    .nav {
+        padding: var(--spacing-sm);
+    }
+    
+    .nav-menu {
+        gap: var(--spacing-md);
+    }
+    
+    .nav-menu a {
+        font-size: 0.8rem;
+    }
+    
+    .hero {
+        padding: var(--spacing-lg);
+    }
+    
+    .hero-tagline {
+        font-size: 1.1rem;
+    }
+    
+    .hero-name {
+        font-size: 2.2rem;
+    }
+    
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .about-image img {
+        aspect-ratio: 4/3;
+    }
+    
+    .work-item {
+        width: 250px;
+    }
+    
+    .exhibition-list li {
+        grid-template-columns: 60px 1fr;
+        gap: var(--spacing-sm);
+    }
+    
+    .exhibition-list .venue {
+        grid-column: 2;
+        text-align: left;
+        font-size: 0.85rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- ===== 네비게이션 ===== -->
+    <nav class="nav" id="navbar">
+        <ul class="nav-menu">
+            <li><a href="#about">소개</a></li>
+            <li><a href="#works">작품</a></li>
+            <li><a href="#exhibition">전시</a></li>
+            <li><a href="#contact">연락</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===== 히어로 섹션 ===== -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <p class="hero-tagline">마음을 담는 항아리를 빚습니다</p>
+            <h1 class="hero-name">최 환</h1>
+        </div>
+    </section>
+
+    <!-- ===== 소개 섹션 ===== -->
+    <section id="about" class="section about">
+        <div class="container">
+            <h2 class="section-title">소개</h2>
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1556909114-44e3e70034e2?w=600&q=80" alt="도예작가 최환">
+                </div>
+                <div class="about-text">
+                    <p>
+                        흙을 만지는 순간, 시간은 느리게 흐릅니다.
+                        물레 위에서 천천히 형태를 잡아가는 동안
+                        저는 온전히 그 순간에 머무릅니다.
+                    </p>
+                    <p>
+                        달항아리는 완벽한 대칭을 추구하지 않습니다.
+                        위아래 두 개의 반구를 붙여 만들기에
+                        자연스러운 비대칭이 생기고,
+                        그 안에서 오히려 편안함을 느낍니다.
+                    </p>
+                    <p>
+                        저의 작업은 그런 '편안한 불완전함'을 담아내는 과정입니다.
+                        보는 이의 마음에 고요함을 전할 수 있다면,
+                        그것으로 충분합니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 작품 섹션 ===== -->
+    <section id="works" class="section works">
+        <div class="container">
+            <h2 class="section-title">작품</h2>
+        </div>
+        <!-- 흐르는 이미지 그리드 -->
+        <div class="works-flow">
+            <div class="work-item">
+                <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=400&q=80" alt="달항아리">
+            </div>
+            <div class="work-item">
+                <img src="https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?w=400&q=80" alt="달항아리">
+            </div>
+            <div class="work-item">
+                <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=400&q=80" alt="달항아리">
+            </div>
+            <div class="work-item">
+                <img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=400&q=80" alt="달항아리">
+            </div>
+            <div class="work-item">
+                <img src="https://images.unsplash.com/photo-1610701596061-2ecf227e85b2?w=400&q=80" alt="달항아리">
+            </div>
+            <div class="work-item">
+                <img src="https://images.unsplash.com/photo-1609873814058-a8928924184a?w=400&q=80" alt="달항아리">
+            </div>
+            <!-- 무한 스크롤 효과를 위한 복제 -->
+            <div class="work-item">
+                <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=400&q=80" alt="달항아리">
+            </div>
+            <div class="work-item">
+                <img src="https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?w=400&q=80" alt="달항아리">
+            </div>
+            <div class="work-item">
+                <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=400&q=80" alt="달항아리">
+            </div>
+            <div class="work-item">
+                <img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=400&q=80" alt="달항아리">
+            </div>
+            <div class="work-item">
+                <img src="https://images.unsplash.com/photo-1610701596061-2ecf227e85b2?w=400&q=80" alt="달항아리">
+            </div>
+            <div class="work-item">
+                <img src="https://images.unsplash.com/photo-1609873814058-a8928924184a?w=400&q=80" alt="달항아리">
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 전시 섹션 ===== -->
+    <section id="exhibition" class="section exhibition">
+        <div class="container">
+            <h2 class="section-title">전시 & 활동</h2>
+            
+            <div class="exhibition-category">
+                <h3>개인전</h3>
+                <ul class="exhibition-list">
+                    <li>
+                        <span class="year">2024</span>
+                        <span class="title">달을 빚다</span>
+                        <span class="venue">갤러리 현대</span>
+                    </li>
+                    <li>
+                        <span class="year">2023</span>
+                        <span class="title">흙의 시간</span>
+                        <span class="venue">인사아트센터</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="exhibition-category">
+                <h3>단체전</h3>
+                <ul class="exhibition-list">
+                    <li>
+                        <span class="year">2024</span>
+                        <span class="title">젊은 도예가전</span>
+                        <span class="venue">예술의전당</span>
+                    </li>
+                    <li>
+                        <span class="year">2023</span>
+                        <span class="title">한국현대도자展</span>
+                        <span class="venue">국립현대미술관</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="exhibition-category">
+                <h3>방송 & 미디어</h3>
+                <ul class="exhibition-list">
+                    <li>
+                        <span class="year">2024</span>
+                        <span class="title">요즘 것들의 사생활</span>
+                        <span class="venue">MBC</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 연락 섹션 ===== -->
+    <section id="contact" class="section contact">
+        <div class="container">
+            <h2 class="section-title">연락</h2>
+            <div class="contact-content">
+                <p class="contact-intro">
+                    작품 구매 및 주문 제작 문의는 아래로 연락 주세요.
+                </p>
+                <div class="contact-info">
+                    <p>
+                        <strong>이메일</strong>
+                        <a href="mailto:hello@hwanceramic.com">hello@hwanceramic.com</a>
+                    </p>
+                    <p>
+                        <strong>인스타그램</strong>
+                        <a href="https://instagram.com/hwanceramic" target="_blank">@hwanceramic</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 푸터 ===== -->
+    <footer class="footer">
+        <p>© 2024 최환. All rights reserved.</p>
+    </footer>
+
+    <!-- 간단한 네비게이션 스크롤 효과 -->
+    <script>
+        // 스크롤 시 네비게이션 배경 변경
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
